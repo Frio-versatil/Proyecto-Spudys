@@ -1,0 +1,106 @@
+/* --- ESTILOS PARA PANTALLA --- */
+/*Cuerpo*/
+body {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #eaeded;
+    margin: 0;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+}
+/* CAJA */
+.cierre-box {
+    background: #ffffff;
+    width: 320px;
+    padding: 25px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #dcdde1;
+}
+/* Encabezado del reporte*/
+.header-reporte {
+    text-align: center;
+    border-bottom: 3px double #000;
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+}
+
+.header-reporte h1 {
+    margin: 0;
+    font-size: 26px;
+    letter-spacing: 1px;
+}
+
+.header-reporte h2 {
+    margin: 5px 0 0 0;
+    font-size: 16px;
+    color: #2f3640;
+}
+/* Informacion del cierre*/
+.meta-info {
+    font-size: 13px;
+    margin-bottom: 15px;
+    border-bottom: 1px dashed #000;
+    padding-bottom: 10px;
+}
+
+.meta-info p {
+    margin: 4px 0;
+}
+/* Tabla de datos*/
+.tabla-desglose {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.tabla-desglose td {
+    padding: 6px 0;
+    font-size: 14px;
+}
+
+.tabla-desglose td.monto {
+    text-align: right;
+}
+/*Total de las ventas*/
+.total-row {
+    border-top: 2px dashed #000;
+    border-bottom: 2px dashed #000;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.total-row td {
+    padding: 10px 0 !important;
+}
+/*Area de la firma*/
+.firma-area {
+    text-align: center;
+    margin-top: 45px;
+    padding-top: 20px;
+    border-top: 1px solid #ccc;
+    font-size: 12px;
+}
+
+/* --- IMPRESIÓN --- */
+@media print {
+    .Noimprimir {
+        display: none;
+    }
+
+    body {
+        background-color: #fff;
+        padding: 0;
+        display: block;
+    }
+
+    .cierre-box {
+        width: 100%;
+        box-shadow: none;
+        border: none;
+        padding: 0;
+    }
+
+    @page {
+        margin: 0;
+    }
+}

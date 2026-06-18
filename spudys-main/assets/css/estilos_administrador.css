@@ -1,3 +1,4 @@
+/*Cuerpo del html*/
 body {
     font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: linear-gradient(135deg, #f0f2f5 0%, #e9ecef 100%);
@@ -15,7 +16,7 @@ body {
     background: linear-gradient(180deg, #1a252f 0%, #2c3e50 100%);
     color: white;
     padding: 25px 20px;
-    box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
 }
 
 .sidebar h3 {
@@ -33,7 +34,7 @@ body {
 .sidebar a {
     display: block;
     padding: 12px 18px;
-    color: rgba(255,255,255,0.85);
+    color: rgba(255, 255, 255, 0.85);
     text-decoration: none;
     margin: 8px 0;
     border-radius: 12px;
@@ -59,13 +60,13 @@ body {
     background: white;
     padding: 18px 25px;
     border-radius: 20px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
     margin-bottom: 25px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    border: 1px solid rgba(255,107,53,0.1);
+    border: 1px solid rgba(255, 107, 53, 0.1);
 }
 
 .top-bar h2 {
@@ -83,14 +84,14 @@ body {
     background: white;
     border-radius: 24px;
     padding: 25px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
     margin-bottom: 25px;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
-    border: 1px solid rgba(0,0,0,0.03);
+    border: 1px solid rgba(0, 0, 0, 0.03);
 }
 
 .card:hover {
-    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
 }
 
 .card h3 {
@@ -132,7 +133,7 @@ body {
 .tab-btn.active {
     background: #ff6b35;
     color: white;
-    box-shadow: 0 4px 12px rgba(255,107,53,0.3);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
 }
 
 .tab-content {
@@ -145,8 +146,15 @@ body {
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* ============ TABLAS ============ */
@@ -185,7 +193,12 @@ body {
 }
 
 /* ============ BOTONES ============ */
-.btn-editar, .btn-eliminar, .btn-agregar, .btn-danger, .btn-primary, .btn-guardar {
+.btn-editar,
+.btn-eliminar,
+.btn-agregar,
+.btn-danger,
+.btn-primary,
+.btn-guardar {
     padding: 6px 14px;
     margin: 2px;
     border: none;
@@ -209,12 +222,14 @@ body {
     transform: scale(1.02);
 }
 
-.btn-eliminar, .btn-danger {
+.btn-eliminar,
+.btn-danger {
     background: #dc3545;
     color: white;
 }
 
-.btn-eliminar:hover, .btn-danger:hover {
+.btn-eliminar:hover,
+.btn-danger:hover {
     background: #c82333;
     transform: scale(1.02);
 }
@@ -236,7 +251,7 @@ body {
 
 .btn-agregar:hover {
     transform: scale(1.02);
-    box-shadow: 0 4px 10px rgba(23,162,184,0.3);
+    box-shadow: 0 4px 10px rgba(23, 162, 184, 0.3);
 }
 
 .btn-primary {
@@ -246,7 +261,7 @@ body {
 
 .btn-primary:hover {
     transform: scale(1.02);
-    box-shadow: 0 4px 12px rgba(255,107,53,0.3);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
 }
 
 /* ============ FORMULARIOS ============ */
@@ -277,8 +292,8 @@ body {
     letter-spacing: 0.5px;
 }
 
-.form-agregar input, 
-.form-agregar textarea, 
+.form-agregar input,
+.form-agregar textarea,
 .form-agregar select {
     width: 100%;
     padding: 10px 12px;
@@ -288,12 +303,12 @@ body {
     transition: all 0.2s;
 }
 
-.form-agregar input:focus, 
-.form-agregar textarea:focus, 
+.form-agregar input:focus,
+.form-agregar textarea:focus,
 .form-agregar select:focus {
     border-color: #ff6b35;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(255,107,53,0.1);
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
 }
 
 /* ============ INGREDIENTES BADGES ============ */
@@ -391,12 +406,12 @@ body {
     padding: 25px 20px;
     text-align: center;
     transition: all 0.2s;
-    border: 1px solid rgba(255,107,53,0.1);
+    border: 1px solid rgba(255, 107, 53, 0.1);
 }
 
 .reporte-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
 .flex-reportes {
@@ -476,7 +491,7 @@ body {
     .dashboard-container {
         flex-direction: column;
     }
-    
+
     .sidebar {
         width: 100%;
         display: flex;
@@ -484,46 +499,46 @@ body {
         gap: 8px;
         padding: 15px;
     }
-    
+
     .sidebar a {
         display: inline-block;
         padding: 8px 16px;
         font-size: 13px;
         margin: 2px;
     }
-    
+
     .sidebar h3 {
         width: 100%;
         text-align: center;
         margin-bottom: 15px;
     }
-    
+
     .form-agregar {
         flex-direction: column;
     }
-    
+
     .form-agregar .campo {
         width: 100%;
     }
-    
+
     .data-table {
         font-size: 12px;
     }
-    
-    .data-table th, 
+
+    .data-table th,
     .data-table td {
         padding: 8px 6px;
     }
-    
+
     .ingredientes-container {
         max-width: 120px;
     }
-    
+
     .badge-ingrediente {
         font-size: 9px;
         padding: 3px 8px;
     }
-    
+
     .flex-reportes {
         flex-direction: column;
     }
@@ -536,6 +551,11 @@ body {
 }
 
 /* ============ SELECTORES ============ */
-select, input[type="text"], input[type="number"], input[type="email"], input[type="time"], textarea {
+select,
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="time"],
+textarea {
     font-family: inherit;
 }

@@ -166,6 +166,10 @@ document.getElementById('btn-pagar').addEventListener('click', async () => {
             })
         });
         const data = await res.json();
+        window.open(
+                `../api/factura.php?id=${data.id_pedido}`,
+                '_blank'
+            );
 
         if (data.exito) {
             document.getElementById('mensaje-pedido').innerHTML = `
@@ -201,6 +205,49 @@ document.getElementById('btn-pagar').addEventListener('click', async () => {
     }
 });
 
+// Función encargada de alternar de forma limpia las pestañas
+    function mostrarTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        
+        const tabSeleccionada = document.getElementById(tabId);
+        if (tabSeleccionada) {
+            tabSeleccionada.classList.add('active');
+        }
+    }
+//Ver historial de pedidos
+async function cargarHistorialPedidos() {
+
+    const res = await fetch('../api/obtener_pedidos_cliente.php');
+
+    const pedidos = await res.json();
+
+    let html = '';
+
+    pedidos.forEach(pedido => {
+
+        html += `
+        <tr>
+            <td>${pedido.ID_pedido}</td>
+            <td>${pedido.Fecha_pedido}</td>
+            <td>Bs ${pedido.Total}</td>
+            <td>${pedido.Estado}</td>
+            <td>
+                <a href="../api/factura.php?id=${pedido.ID_pedido}"
+                   target="_blank">
+                   🧾 Ver Factura
+                </a>
+            </td>
+        </tr>
+        `;
+    });
+
+    document.getElementById('tabla-pedidos').innerHTML = html;
+}
 // Seleccionar efectivo por defecto
 document.querySelector('[data-metodo="E"]').classList.add('selected');
 document.getElementById('efectivo-area').style.display = 'block';
+document.addEventListener('DOMContentLoaded', () => {
+    cargarHistorialPedidos();
+});

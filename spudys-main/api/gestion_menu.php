@@ -23,6 +23,7 @@ try {
             break;
             
         case 'agregar':
+            
             $imagen = $data['imagen'] ?? 'default.png';
             $stmt = $pdo->prepare("INSERT INTO Platillos (Nombre, Precio, Descripcion, ID_administrador, imagen) VALUES (?, ?, ?, 1, ?)");
             $stmt->execute([$data['nombre'], $data['precio'], $data['descripcion'], $imagen]);
@@ -30,7 +31,16 @@ try {
             break;
             
         case 'actualizar':
-            $imagen = $data['imagen'] ?? 'default.png';
+            // Obtener imagen actual
+            $stmtImg = $pdo->prepare(
+                    "SELECT imagen FROM Platillos WHERE ID_platillo = ?"
+            );
+            $stmtImg->execute([$data['id_platillo']]);
+            $imagenActual = $stmtImg->fetchColumn();
+
+            $imagen = !empty($data['imagen'])
+                ? $data['imagen']
+                : $imagenActual;
             $stmt = $pdo->prepare("UPDATE Platillos SET Nombre = ?, Precio = ?, Descripcion = ?, imagen = ? WHERE ID_platillo = ?");
             $stmt->execute([$data['nombre'], $data['precio'], $data['descripcion'], $imagen, $data['id_platillo']]);
             echo json_encode(['exito' => true]);

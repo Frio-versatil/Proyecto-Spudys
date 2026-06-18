@@ -188,3 +188,53 @@ document.getElementById('btn-cerrar-caja').addEventListener('click', async () =>
         alert('Error al cerrar caja: ' + (data.error || 'desconocido'));
     }
 });
+//Carga de reportes de cierre de caja pestaña reportes
+// Función encargada de alternar las pestañas
+    function mostrarTab(tabId) {
+        // Remueve la clase 'active' de todas las pestañas
+        document.querySelectorAll('.tab-content').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        
+        // Añade la clase 'active' a la pestaña seleccionada
+        const tabSeleccionada = document.getElementById(tabId);
+        if (tabSeleccionada) {
+            tabSeleccionada.classList.add('active');
+        }
+    }
+//Mostrar los cierres de caja en la pestaña reportes
+async function cargarCierres() {
+
+    const respuesta = await fetch(
+        '../api/obtener_cierres.php'
+    );
+
+    const cierres = await respuesta.json();
+
+    console.log(cierres);
+
+    let html = '';
+
+    cierres.forEach(cierre => {
+
+        html += `
+        <tr>
+            <td>${cierre.Fecha}</td>
+            <td>Bs ${cierre.Total_ventas}</td>
+            <td>${cierre.Cantidad_pedidos}</td>
+
+            <td>
+                <a href="../api/imprimir_cierre.php?id=${cierre.ID_cierre}"
+                   target="_blank">
+                    🖨️ Imprimir
+                </a>
+            </td>
+        </tr>
+        `;
+    });
+
+    document.getElementById('lista-cierres').innerHTML = html;
+}
+document.addEventListener('DOMContentLoaded', () => {
+    cargarCierres();
+});

@@ -3,14 +3,15 @@ session_start();
 header('Content-Type: application/json');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    var_dump($_FILES);
-    exit;
-    echo json_encode(['exito' => false, 'error' => 'Método no permitido']);
+    echo json_encode([
+        'exito' => false,
+        'error' => 'Método no permitido'
+    ]);
     exit;
 }
 
 // Ruta correcta para Spudys 
-$carpeta_destino = $_SERVER['DOCUMENT_ROOT'] . '/assets/img/productos/';
+$carpeta_destino =  '../assets/img/productos/';
 
 // Crear carpeta si no existe
 if (!file_exists($carpeta_destino)) {

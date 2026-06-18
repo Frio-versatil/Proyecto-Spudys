@@ -190,3 +190,10 @@
   cursor: pointer;
   font-size: 18px;
 }
+@media (max-width: 768px) {
+    #togglePassword {
+        right: 160px;
+        top: 60%;
+        font-size: 16px;
+    }
+}

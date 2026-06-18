@@ -150,7 +150,7 @@ async function cargarMenu() {
             <td>${escapeHtml(p.Descripcion || '')}</td>
             <td class="ingredientes-container">${(p.ingredientes || []).map(i => `<span class="badge-ingrediente">${i.ingrediente_nombre} x${i.cantidad_necesaria}</span>`).join('') || 'Sin ingredientes'}</td>
             <td class="acciones-cell"><div class="acciones-container">
-                <button onclick="editarProducto(${p.ID_platillo}, '${escapeHtml(p.Nombre)}', ${p.Precio}, '${escapeHtml(p.Descripcion || '')}')" class="btn-editar">✏️ Editar</button>
+                <button onclick="editarProducto(${p.ID_platillo}, '${escapeHtml(p.Nombre)}', ${p.Precio}, '${escapeHtml(p.Descripcion || '')}','${escapeHtml(p.imagen)}')" class="btn-editar">✏️ Editar</button>
                 <button onclick="abrirEditarIngredientes(${p.ID_platillo}, '${escapeHtml(p.Nombre)}')" class="btn-editar" style="background:#17a2b8;">📦 Ingredientes</button>
                 <button onclick="eliminarProducto(${p.ID_platillo})" class="btn-eliminar">🗑️ Eliminar</button>
             </div></td>
@@ -188,18 +188,68 @@ async function agregarProducto() {
     } else alert('❌ ' + res.error);
 }
 
-function editarProducto(id, nombre, precio, descripcion) {
+function editarProducto(id, nombre, precio, descripcion, imagen) {
+    console.log("Imagen recibida", imagen);
     editandoProductoId = id;
+    let imagen_actual = imagen;
+    
     document.getElementById('prod-nombre').value = nombre;
     document.getElementById('prod-precio').value = precio;
     document.getElementById('prod-descripcion').value = descripcion;
+
     const btn = document.getElementById('btn-agregar-producto');
     btn.innerHTML = '✏️ Actualizar Producto';
     btn.style.background = '#ffc107';
+    
+    // Cambiamos el comportamiento al hacer clic en Actualizar
     btn.onclick = async () => {
-        const res = await api('../api/gestion_menu.php?accion=actualizar', { id_platillo: id, nombre: document.getElementById('prod-nombre').value, precio: parseFloat(document.getElementById('prod-precio').value), descripcion: document.getElementById('prod-descripcion').value });
-        if (res.exito) { alert('✅ Actualizado'); resetProducto(); cargarMenu(); }
-        else alert('❌ ' + res.error);
+        const fileInput = document.getElementById('prod-imagen');
+        
+        // 1. Verificar si el usuario seleccionó una NUEVA imagen para editar
+        if (fileInput && fileInput.files.length > 0) {
+            const formData = new FormData();
+            formData.append('imagen', fileInput.files[0]);
+            
+            try {
+                // Subimos la nueva imagen primero
+                const resImg = await fetch('../api/subir_imagen.php', { method: 'POST', body: formData });
+                const dataImg = await resImg.json();
+                
+                if (dataImg.exito) {
+                    // Si se subió con éxito, actualizamos nuestra variable con el nuevo nombre generado
+                    imagen_actual = dataImg.nombre_archivo;
+                } else {
+                    alert('❌ Error al subir la nueva imagen: ' + dataImg.error);
+                    return; // Detenemos la ejecución si falló la subida
+                }
+            } catch (error) {
+                alert('❌ Error de conexión al subir la imagen');
+                return;
+            }
+        }
+
+        // 2. Enviar todos los datos actualizados a la API
+        const res = await api('../api/gestion_menu.php?accion=actualizar', { 
+            id_platillo: id,                                                               
+            nombre: document.getElementById('prod-nombre').value,                                                                 
+            precio: parseFloat(document.getElementById('prod-precio').value),                                                            
+            descripcion: document.getElementById('prod-descripcion').value,
+            imagen: imagen_actual // <--- Aquí irá el nuevo nombre (si se cambió) o el anterior (si no se tocó)
+        });
+
+        if (res.exito) { 
+            alert('✅ Actualizado con éxito'); 
+            resetProducto(); 
+            
+            // Limpiar el input de la imagen y ocultar la vista previa
+            if (fileInput) fileInput.value = '';
+            const vistaPrevia = document.getElementById('vista-previa');
+            if (vistaPrevia) vistaPrevia.style.display = 'none';
+            
+            cargarMenu(); // Recargar la tabla para ver los cambios inmediatos
+        } else {
+            alert('❌ ' + res.error);
+        }
     };
 }
 

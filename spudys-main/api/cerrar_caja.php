@@ -26,6 +26,38 @@ try {
     ");
     $stmt->execute([$id_cajero]);
     $resumen = $stmt->fetch(PDO::FETCH_ASSOC);
+    // Guardar cierre de caja
+$stmtGuardar = $pdo->prepare("
+    INSERT INTO cierres_caja (
+        ID_cajero,
+        Fecha,
+        Hora_cierre,
+        Total_ventas,
+        Efectivo,
+        Tarjeta,
+        QR,
+        Cantidad_pedidos
+    )
+    VALUES (
+        ?,
+        CURDATE(),
+        NOW(),
+        ?,
+        ?,
+        ?,
+        ?,
+        ?
+    )
+");
+
+$stmtGuardar->execute([
+    $id_cajero,
+    $resumen['total_ventas'],
+    $resumen['efectivo'],
+    $resumen['tarjeta'],
+    $resumen['qr'],
+    $resumen['total_pedidos']
+]);
     
     echo json_encode([
         'exito' => true,

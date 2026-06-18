@@ -23,7 +23,7 @@ verificarSesion('cocinero');
         <div class="user-info">
             <?= htmlspecialchars($_SESSION['usuario']['nombre']) ?>
         </div>
-        <a href="../logout.php" class="logout-btn" id="cerrar-sesion">Salir</a>
+        <a href="#" class="logout-btn" id="cerrar-sesion">Salir</a>
     </div>
 
     <div class="container">
